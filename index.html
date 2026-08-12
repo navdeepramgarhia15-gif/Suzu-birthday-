@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Happy Birthday Suzuuu 🎀</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;font-family:Georgia,serif}
+body{
+  overflow-x:hidden;color:#fff;
+  background:radial-gradient(circle at top,#7c2d65 0,#321735 45%,#100914 100%);
+}
+#stars{position:fixed;inset:0;pointer-events:none;z-index:0}
+.star{position:absolute;width:3px;height:3px;border-radius:50%;background:#fff;opacity:.7;animation:twinkle 2s infinite alternate}
+@keyframes twinkle{to{opacity:.15;transform:scale(.5)}}
+.wrap{position:relative;z-index:1;max-width:850px;margin:auto;padding:30px 18px 70px;text-align:center}
+.badge{display:inline-block;padding:8px 16px;border:1px solid #ffffff55;border-radius:99px;background:#ffffff12;backdrop-filter:blur(8px);font:600 13px Arial;letter-spacing:1px}
+h1{font-size:clamp(48px,13vw,96px);margin:22px 0 4px;line-height:.95;text-shadow:0 0 30px #ff8bd0}
+.sub{font:18px Arial;color:#ffd9ef;margin-bottom:28px}
+.card{
+  background:#ffffff12;border:1px solid #ffffff26;border-radius:28px;
+  padding:28px;backdrop-filter:blur(12px);
+  box-shadow:0 20px 70px #0008;margin:20px 0;
+}
+.note{text-align:left;font-size:18px;line-height:1.8;color:#fff0f8}
+.note strong{color:#ffd0eb}
+button{
+  border:0;border-radius:999px;padding:14px 22px;margin:8px;
+  font-weight:700;font-size:15px;cursor:pointer;color:#35102d;
+  background:#ffd1eb;box-shadow:0 8px 25px #ff8bd055;
+  transition:.2s transform;
+}
+button:hover{transform:translateY(-3px) scale(1.02)}
+#surprise{display:none;margin-top:18px;font-size:20px;line-height:1.6;color:#ffe5f4}
+.reason-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-top:18px}
+.reason{padding:18px;border-radius:20px;background:#ffffff0d;border:1px solid #ffffff18}
+.reason span{font-size:30px;display:block;margin-bottom:7px}
+footer{font:13px Arial;color:#ffffff88;margin-top:28px}
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:5}
+</style>
+</head>
+<body>
+<div id="stars"></div><canvas id="confetti"></canvas>
+<div class="wrap">
+  <div class="badge">A VERY IMPORTANT BIRTHDAY PAGE 🎀</div>
+  <h1>Happy Birthday<br>Suzuuu! 💗</h1>
+  <div class="sub">From Nav — with a tiny internet-sized surprise ✨</div>
+
+  <div class="card">
+    <div class="note">
+      <p>Hey Suzuuu,</p>
+      <p>
+      Happy Birthdayyy! 🥳🎀 I know this is probably a slightly random way to wish you,
+      but I wanted to make something that feels a little more special than just typing
+      “happy birthday” and disappearing.
+      </p>
+      <p>
+      The funniest part is that <strong>I haven't even seen your face yet</strong> 😭
+      and somehow I'm still so attached to you. We don't even talk all that much,
+      but the little conversations we do have somehow stay in my head for way longer
+      than they probably should.
+      </p>
+      <p>
+      I don't know how a person can become this important without even meeting properly,
+      but somehow you did. Maybe it's your vibe, maybe it's the way you talk,
+      or maybe you're just one of those people who are unexpectedly easy to care about.
+      Whatever the reason is, I'm genuinely glad I got to know you. 💗
+      </p>
+      <p>
+      On your birthday, I just hope you get loads of reasons to smile, laugh until
+      your stomach hurts, and have a year full of good people, good memories and
+      ridiculously happy moments.
+      </p>
+      <p><strong>Happy Birthday once again, Suzuuu. Stay exactly as wonderfully you as you are. 🎂✨</strong></p>
+      <p style="text-align:right">— Nav 🫶</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Okayyy… birthday mission unlocked 🎮</h2>
+    <p>Press the buttons. I promise this website has absolutely no academic value. 😭</p>
+    <button onclick="surprise()">🎁 Open your surprise</button>
+    <button onclick="party()">🎉 Press for chaos</button>
+    <div id="surprise">
+      Plot twist: today you're officially allowed to be extra, dramatic,
+      impossible to ignore and 100% spoiled. 😌🎀
+      <br><br>
+      <strong>Birthday rule #1: Smile.</strong><br>
+      <strong>Birthday rule #2: Repeat rule #1.</strong>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Things I hope your year contains 💫</h2>
+    <div class="reason-grid">
+      <div class="reason"><span>😂</span>Way too many laughs</div>
+      <div class="reason"><span>🌷</span>Beautiful memories</div>
+      <div class="reason"><span>✨</span>Unexpected good news</div>
+      <div class="reason"><span>🫶</span>People who truly care</div>
+      <div class="reason"><span>🎂</span>Elite birthday cake</div>
+      <div class="reason"><span>💗</span>A whole lot of happiness</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>One last thing… 👀</h2>
+    <p style="font-size:18px;line-height:1.7">
+      We may not talk every day, and we've never even properly seen each other,
+      but I'm really happy you're someone I got attached to.
+      So here's to more conversations, more stupid jokes, more memories,
+      and hopefully a lot more reasons for me to say “I told you I'm glad I met you.” 🫶
+    </p>
+  </div>
+
+  <footer>Made with ✨, questionable amounts of effort, and birthday energy — Nav</footer>
+</div>
+
+<script>
+const stars=document.getElementById('stars');
+for(let i=0;i<90;i++){
+  const s=document.createElement('div');s.className='star';
+  s.style.left=Math.random()*100+'%';s.style.top=Math.random()*100+'%';
+  s.style.animationDelay=Math.random()*2+'s';stars.appendChild(s);
+}
+function surprise(){
+  document.getElementById('surprise').style.display='block';
+  party();
+}
+function party(){
+  const c=document.getElementById('confetti'),x=c.getContext('2d');
+  c.width=innerWidth;c.height=innerHeight;
+  const pieces=Array.from({length:130},()=>({
+    x:innerWidth/2,y:innerHeight*.25,
+    vx:(Math.random()-.5)*12,vy:Math.random()*-10-3,
+    g:.25,s:Math.random()*7+3,r:Math.random()*6.28
+  }));
+  let t=0;
+  (function loop(){
+    x.clearRect(0,0,c.width,c.height);
+    pieces.forEach(p=>{
+      p.x+=p.vx;p.vy+=p.g;p.y+=p.vy;p.r+=.08;
+      x.save();x.translate(p.x,p.y);x.rotate(p.r);
+      x.fillStyle=['#ffd1eb','#fff','#ff9ed7','#f6c7ff'][Math.floor(Math.random()*4)];
+      x.fillRect(-p.s/2,-p.s/2,p.s,p.s*1.7);x.restore();
+    });
+    if(++t<120)requestAnimationFrame(loop);else x.clearRect(0,0,c.width,c.height);
+  })();
+}
+</script>
+</body>
+</html>
